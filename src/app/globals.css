@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 260 8% 10%;
+    --foreground: 0 0% 98%;
+    --card: 260 8% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 260 8% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 280 18% 34%; /* #594666 muted deep purple */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 8% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 260 8% 16%;
+    --muted-foreground: 260 4% 65%;
+    --accent: 240 84% 67%; /* #6666F0 bright cool blue */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 260 8% 18%;
+    --input: 260 8% 18%;
+    --ring: 240 84% 67%;
+    --radius: 0.75rem;
+    --sidebar-background: 260 8% 8%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 280 18% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 8% 14%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 260 8% 14%;
+    --sidebar-ring: 240 84% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+.graveyard-card {
+  @apply relative overflow-hidden rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_20px_rgba(102,102,240,0.1)];
+}
+
+.tombstone-header {
+  @apply mb-4 border-b border-border pb-4;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}

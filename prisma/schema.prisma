@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  tenants      Tenant[]
+}
+
+model Tenant {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  name              String
+  githubUsername    String
+  githubAccessToken String?   @unique
+  createdAt         DateTime  @default(now())
+  projects          Project[]
+
+  @@index([userId])
+}
+
+model Project {
+  id             String           @id @default(cuid())
+  tenantId       String
+  tenant         Tenant           @relation(fields: [tenantId], references: [id])
+  name           String
+  description    String?
+  status         String           @default("dormant") // dormant, active, completed, abandoned
+  progress       Int              @default(0)
+  githubRepoUrl  String?
+  liveUrl        String?
+  readmeContent  String?          @db.Text
+  lastFetchedAt  DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  features       ProjectFeature[]
+  media          ProjectMedia[]
+
+  @@index([tenantId])
+}
+
+model ProjectFeature {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  completed Boolean @default(false)
+}
+
+model ProjectMedia {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+}

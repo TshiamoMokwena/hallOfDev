@@ -1,0 +1,16 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-graveyard",
+      "description": "Dark atmospheric developer workspace with a ghostly glow.",
+      "imageUrl": "https://picsum.photos/seed/graveyard/1200/600",
+      "imageHint": "dark workspace tech"
+    },
+    {
+      "id": "tombstone-1",
+      "description": "Abstract tech pattern looking like a digital tombstone.",
+      "imageUrl": "https://picsum.photos/seed/tomb1/400/300",
+      "imageHint": "abstract tech"
+    }
+  ]
+}
